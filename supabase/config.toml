@@ -1,4 +1,5 @@
-project_id = "replace-with-your-supabase-project-ref"
+
+project_id = "izxdoyqypugjbskfuqjc"
 
 [functions.submit-project]
 verify_jwt = false
