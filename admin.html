@@ -1,324 +1,119 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04050a">
+<title>ELTAYAR GROUP — Admin Console</title>
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04050a;--panel:#0b0d17;--line:rgba(242,185,59,.24);--gold:#f2b93b;--goldhi:#ffd978;--cyan:#38f0ff;--text:#ece6d6;--mute:#9a968a;--red:#ff6478;--display:"Chakra Petch","Segoe UI",sans-serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;background:var(--bg);color:var(--text);font:16px/1.6 var(--display);background-image:linear-gradient(#f2b93b09 1px,transparent 1px),linear-gradient(90deg,#f2b93b09 1px,transparent 1px);background-size:48px 48px}
+button,input,select{font:inherit}.wrap{width:min(1180px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 0 22px;border-bottom:1px solid var(--line);margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px;color:var(--goldhi);font-weight:700;letter-spacing:.16em}.mark{width:32px;height:32px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:700 18px var(--mono);transform:rotate(45deg)}.mark span{transform:rotate(-45deg)}.tag,.eyebrow,.foot{font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}
+.panel{background:linear-gradient(145deg,#10131ff5,#080a11fa);border:1px solid var(--line);padding:clamp(22px,4vw,38px);box-shadow:0 18px 60px #0008;position:relative}.panel:before,.panel:after{content:"";position:absolute;width:17px;height:17px;border-color:var(--gold)}.panel:before{left:-1px;top:-1px;border-left:2px solid;border-top:2px solid}.panel:after{right:-1px;bottom:-1px;border-right:2px solid;border-bottom:2px solid}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:0 0 8px}.accent{color:var(--goldhi)}.eyebrow{color:var(--cyan);margin-bottom:12px}.sub{color:var(--mute);margin:0 0 25px}.login-shell{max-width:480px;margin:7vh auto}.field{display:grid;gap:7px;margin:17px 0}.field label{font:10px var(--mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);background:#05070d;color:var(--text);outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #38f0ff20}
+.btn{border:1px solid var(--gold);background:linear-gradient(110deg,#f2b93b,#c78b1d);color:#151006;padding:11px 18px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:transparent;color:var(--goldhi)}.btn.danger{border-color:#743340;color:#ff9aaa;background:#261018}.actions{display:flex;gap:10px;flex-wrap:wrap}.status{min-height:22px;margin:14px 0;color:var(--cyan);font:11px var(--mono);overflow-wrap:anywhere}.hidden{display:none!important}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:22px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.stat{border:1px solid var(--line);background:#080a12;padding:9px 14px;min-width:130px}.stat small{display:block;color:var(--mute);font:9px var(--mono);text-transform:uppercase}.stat strong{font:21px var(--mono);color:var(--goldhi)}
+.table-wrap{overflow:auto;border:1px solid var(--line)}table{width:100%;min-width:900px;border-collapse:collapse;background:#080a12}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #ffffff12;white-space:pre-wrap;overflow-wrap:anywhere}th{font:10px var(--mono);letter-spacing:.1em;color:var(--goldhi);background:#111522;text-transform:uppercase}td{font-size:12px}td small{display:block;color:var(--mute);margin-top:5px;font-size:10px;white-space:pre-wrap}td select{max-width:145px;padding:7px;background:#05070d;color:var(--text);border:1px solid var(--line)}.save{padding:7px 10px;font-size:10px}.empty{padding:24px;text-align:center;color:var(--mute)}.foot{text-align:center;padding:22px 0;color:#68665f}
+@media(max-width:600px){body{padding:13px}.tag{font-size:8px}.dash-head .actions{width:100%}.dash-head .btn{flex:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="mark"><span>E</span></div><span>ELTAYAR GROUP</span></div><div class="tag">LOCAL SYSTEM / ADMIN ACCESS</div></header>
+<section id="login" class="login-shell panel">
+<div class="eyebrow">SECURE AUTHENTICATION</div><h1>ADMIN <span class="accent">CONSOLE</span></h1><p class="sub">Sign in with an authorized administrator account.</p>
+<form id="login-form">
+<div class="field"><label for="email">Administrator email</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+<button id="sign-in" class="btn" type="submit">Sign in</button>
+</form><p id="login-status" class="status" role="status" aria-live="polite"></p>
+</section>
+<section id="dashboard" class="panel hidden">
+<div class="dash-head"><div><div class="eyebrow">REQUEST MANAGEMENT</div><h1>PROJECT <span class="accent">REQUESTS</span></h1><p class="sub" style="margin:6px 0 0">Review incoming requests and manage their workflow status.</p></div>
+<div class="actions"><button id="refresh" class="btn secondary" type="button">Refresh</button><button id="sign-out" class="btn danger" type="button">Sign out</button></div></div>
+<div class="stats"><div class="stat"><small>Requests loaded</small><strong id="count">0</strong></div><div class="stat"><small>Access level</small><strong style="font-size:15px">ADMIN</strong></div></div>
+<p id="dash-status" class="status" role="status" aria-live="polite"></p>
+<div class="table-wrap"><table><thead><tr><th>Received / Ref</th><th>Customer / Contact</th><th>Package</th><th>Project details</th><th>Status</th><th>Action</th></tr></thead><tbody id="requests"><tr><td colspan="6" class="empty">Sign in to load requests.</td></tr></tbody></table></div>
+</section>
+<footer class="foot">ELTAYAR GROUP · PRIVATE ADMIN AREA · AUTHORIZED ACCESS ONLY</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js"></script>
 <script>
 (() => {
-  'use strict';
-
-  const cfg = window.ELTAYAR_CONFIG || {};
-  const $ = (id) => document.getElementById(id);
-
-  const statuses = [
-    'new',
-    'reviewing',
-    'quoted',
-    'in_progress',
-    'completed',
-    'cancelled'
-  ];
-
-  let client = null;
-
-  function showMessage(id, message) {
-    const element = $(id);
-    if (element) element.textContent = message;
-  }
-
-  function setup() {
-    if (
-      !window.supabase ||
-      !cfg.supabaseUrl ||
-      !cfg.supabaseAnonKey ||
-      cfg.supabaseUrl.includes('YOUR_PROJECT') ||
-      cfg.supabaseAnonKey.includes('YOUR_')
-    ) {
-      showMessage(
-        'login-status',
-        'Configuration error: check assets/js/config.js'
-      );
-
-      $('sign-in').disabled = true;
-      return false;
-    }
-
-    client = window.supabase.createClient(
-      cfg.supabaseUrl,
-      cfg.supabaseAnonKey
-    );
-
-    return true;
-  }
-
-  async function loadRequests() {
-    showMessage('dash-status', 'Loading requests...');
-
-    try {
-      const { data, error } = await client
-        .from('project_requests')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(200);
-
-      if (error) {
-        showMessage(
-          'dash-status',
-          'Could not load requests: ' + error.message
-        );
-        return;
-      }
-
-      const body = $('requests');
-      body.replaceChildren();
-
-      (data || []).forEach((request) => {
-        const tr = document.createElement('tr');
-
-        function createCell(value) {
-          const td = document.createElement('td');
-          td.textContent = value || '—';
-          return td;
-        }
-
-        // Received date and reference
-        const received = createCell(
-          new Date(request.created_at).toLocaleString() +
-          '\n' +
-          (request.reference_code || '')
-        );
-
-        // Customer information
-        const customer = createCell(request.customer_name);
-
-        const contact = document.createElement('small');
-
-        contact.textContent =
-          (request.email || '') +
-          (request.phone ? '\n' + request.phone : '') +
-          '\nPreferred: ' +
-          (request.preferred_contact || 'email');
-
-        customer.appendChild(contact);
-
-        // Package
-        const packageCell = createCell(request.package_name);
-
-        // Project details
-        const detailsCell = createCell('');
-        const details = document.createElement('small');
-
-        details.textContent =
-          (request.project_details || '') +
-          (request.launch_discount
-            ? '\n\nLaunch discount requested: yes'
-            : '');
-
-        detailsCell.appendChild(details);
-
-        // Status selector
-        const statusCell = createCell('');
-        const select = document.createElement('select');
-
-        statuses.forEach((status) => {
-          const option = document.createElement('option');
-
-          option.value = status;
-          option.textContent = status.replace('_', ' ');
-          option.selected = status === request.status;
-
-          select.appendChild(option);
-        });
-
-        statusCell.appendChild(select);
-
-        // Save button
-        const actionCell = createCell('');
-        const save = document.createElement('button');
-
-        save.type = 'button';
-        save.textContent = 'Save';
-
-        save.addEventListener('click', async () => {
-          save.disabled = true;
-
-          try {
-            const { error: updateError } = await client
-              .from('project_requests')
-              .update({ status: select.value })
-              .eq('id', request.id);
-
-            if (updateError) {
-              showMessage(
-                'dash-status',
-                'Update failed: ' + updateError.message
-              );
-              return;
-            }
-
-            showMessage(
-              'dash-status',
-              'Status updated successfully.'
-            );
-
-            await loadRequests();
-
-          } catch (error) {
-            showMessage(
-              'dash-status',
-              'Update error: ' + error.message
-            );
-          } finally {
-            save.disabled = false;
-          }
-        });
-
-        actionCell.appendChild(save);
-
-        [
-          received,
-          customer,
-          packageCell,
-          detailsCell,
-          statusCell,
-          actionCell
-        ].forEach((cell) => tr.appendChild(cell));
-
-        body.appendChild(tr);
-      });
-
-      showMessage(
-        'count',
-        (data || []).length + ' request(s) shown — latest 200'
-      );
-
-      showMessage(
-        'dash-status',
-        data && data.length ? '' : 'No requests yet.'
-      );
-
-    } catch (error) {
-      showMessage(
-        'dash-status',
-        'Unexpected loading error: ' + error.message
-      );
-    }
-  }
-
-  // Login
-  $('sign-in').addEventListener('click', async (event) => {
-    event.preventDefault();
-
-    if (!client && !setup()) return;
-
-    const button = $('sign-in');
-
-    button.disabled = true;
-    showMessage('login-status', 'Signing in...');
-
-    try {
-      const email = $('email').value.trim();
-      const password = $('password').value;
-
-      if (!email || !password) {
-        showMessage(
-          'login-status',
-          'Please enter your email and password.'
-        );
-        return;
-      }
-
-      const { data, error } = await client.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) {
-        showMessage(
-          'login-status',
-          'Sign-in failed: ' + error.message
-        );
-        return;
-      }
-
-      const user = data && data.user;
-
-      if (!user) {
-        await client.auth.signOut();
-
-        showMessage(
-          'login-status',
-          'Could not identify the signed-in user.'
-        );
-        return;
-      }
-
-      // Verify administrator authorization
-      const { data: admin, error: roleError } = await client
-        .from('admin_users')
-        .select('user_id')
-        .eq('user_id', user.id)
-        .maybeSingle();
-
-      if (roleError) {
-        await client.auth.signOut();
-
-        showMessage(
-          'login-status',
-          'Administrator verification failed: ' +
-          roleError.message
-        );
-        return;
-      }
-
-      if (!admin) {
-        await client.auth.signOut();
-
-        showMessage(
-          'login-status',
-          'This account is not authorized as an administrator.'
-        );
-        return;
-      }
-
-      // Show dashboard
-      $('login').classList.add('hidden');
-      $('dashboard').classList.remove('hidden');
-
-      await loadRequests();
-
-    } catch (error) {
-      showMessage(
-        'login-status',
-        'Unexpected login error: ' + error.message
-      );
-
-    } finally {
-      button.disabled = false;
-    }
+'use strict';
+const cfg=window.ELTAYAR_CONFIG||{},$=id=>document.getElementById(id);
+const statuses=['new','reviewing','quoted','in_progress','completed','cancelled'];
+let client=null;
+const msg=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+function initialize(){
+ if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey||cfg.supabaseUrl.includes('YOUR_PROJECT')||cfg.supabaseAnonKey.includes('YOUR_')){
+  msg('login-status','Configuration error: check assets/js/config.js and Supabase library.');$('sign-in').disabled=true;return false;
+ }
+ client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);return true;
+}
+function makeCell(value){const td=document.createElement('td');td.textContent=value||'—';return td;}
+async function loadRequests(){
+ $('refresh').disabled=true;msg('dash-status','Loading requests...');
+ try{
+  const {data,error}=await client.from('project_requests').select('*').order('created_at',{ascending:false}).limit(200);
+  if(error){msg('dash-status','Could not load requests: '+error.message);return;}
+  const body=$('requests');body.replaceChildren();
+  (data||[]).forEach(request=>{
+   const tr=document.createElement('tr');
+   const received=makeCell(new Date(request.created_at).toLocaleString()+'\n'+(request.reference_code||''));
+   const customer=makeCell(request.customer_name),contact=document.createElement('small');
+   contact.textContent=(request.email||'')+(request.phone?'\n'+request.phone:'')+'\nPreferred: '+(request.preferred_contact||'email');customer.appendChild(contact);
+   const packageCell=makeCell(request.package_name),detailsCell=makeCell(''),details=document.createElement('small');
+   details.textContent=(request.project_details||'')+(request.launch_discount?'\n\nLaunch discount requested: yes':'');detailsCell.appendChild(details);
+   const statusCell=makeCell(''),select=document.createElement('select');
+   select.setAttribute('aria-label','Request status');
+   statuses.forEach(status=>{const option=document.createElement('option');option.value=status;option.textContent=status.replaceAll('_',' ');option.selected=status===request.status;select.appendChild(option);});
+   statusCell.appendChild(select);
+   const actionCell=makeCell(''),save=document.createElement('button');save.type='button';save.className='btn save';save.textContent='Save';
+   save.addEventListener('click',async()=>{
+    save.disabled=true;msg('dash-status','Saving status...');
+    try{const {error:updateError}=await client.from('project_requests').update({status:select.value}).eq('id',request.id);
+     if(updateError){msg('dash-status','Update failed: '+updateError.message);return;}
+     msg('dash-status','Status updated successfully.');await loadRequests();
+    }catch(err){msg('dash-status','Update error: '+(err.message||'Unknown error'));}
+    finally{save.disabled=false;}
+   });
+   actionCell.appendChild(save);[received,customer,packageCell,detailsCell,statusCell,actionCell].forEach(td=>tr.appendChild(td));body.appendChild(tr);
   });
-
-  // Refresh
-  $('refresh').addEventListener('click', loadRequests);
-
-  // Logout
-  $('sign-out').addEventListener('click', async () => {
-    try {
-      if (client) {
-        await client.auth.signOut();
-      }
-
-      $('dashboard').classList.add('hidden');
-      $('login').classList.remove('hidden');
-
-      showMessage('login-status', 'Signed out.');
-
-    } catch (error) {
-      showMessage(
-        'login-status',
-        'Sign-out error: ' + error.message
-      );
-    }
-  });
-
-  // Initialize
-  setup();
-
+  msg('count',String((data||[]).length));
+  if(!data||!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='No requests yet.';tr.appendChild(td);body.appendChild(tr);}
+  msg('dash-status','');
+ }catch(err){msg('dash-status','Unexpected loading error: '+(err.message||'Unknown error'));}
+ finally{$('refresh').disabled=false;}
+}
+$('login-form').addEventListener('submit',async event=>{
+ event.preventDefault();if(!client&&!initialize())return;
+ const button=$('sign-in');button.disabled=true;msg('login-status','Signing in...');
+ try{
+  const email=$('email').value.trim(),password=$('password').value;
+  const {data,error}=await client.auth.signInWithPassword({email,password});
+  if(error){msg('login-status','Sign-in failed: '+error.message);return;}
+  const user=data&&data.user;if(!user){await client.auth.signOut();msg('login-status','Could not identify signed-in user.');return;}
+  const {data:admin,error:roleError}=await client.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+  if(roleError){await client.auth.signOut();msg('login-status','Administrator verification failed: '+roleError.message);return;}
+  if(!admin){await client.auth.signOut();msg('login-status','This account is not authorized as an administrator.');return;}
+  $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('password').value='';await loadRequests();
+ }catch(err){msg('login-status','Unexpected login error: '+(err.message||'Unknown error'));}
+ finally{button.disabled=false;}
+});
+$('refresh').addEventListener('click',loadRequests);
+$('sign-out').addEventListener('click',async()=>{
+ try{if(client){const {error}=await client.auth.signOut();if(error)throw error;}
+  $('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('password').value='';msg('login-status','Signed out.');
+ }catch(err){msg('dash-status','Sign-out error: '+(err.message||'Unknown error'));}
+});
+initialize();
 })();
 </script>
+</body>
+</html>
