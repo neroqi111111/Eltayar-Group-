@@ -15,7 +15,7 @@
 button,input,select{font:inherit}.wrap{width:min(1180px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 0 22px;border-bottom:1px solid var(--line);margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px;color:var(--goldhi);font-weight:700;letter-spacing:.16em}.mark{width:32px;height:32px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:700 18px var(--mono);transform:rotate(45deg)}.mark span{transform:rotate(-45deg)}.tag,.eyebrow,.foot{font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}
 .panel{background:linear-gradient(145deg,#10131ff5,#080a11fa);border:1px solid var(--line);padding:clamp(22px,4vw,38px);box-shadow:0 18px 60px #0008;position:relative}.panel:before,.panel:after{content:"";position:absolute;width:17px;height:17px;border-color:var(--gold)}.panel:before{left:-1px;top:-1px;border-left:2px solid;border-top:2px solid}.panel:after{right:-1px;bottom:-1px;border-right:2px solid;border-bottom:2px solid}
 h1{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:0 0 8px}.accent{color:var(--goldhi)}.eyebrow{color:var(--cyan);margin-bottom:12px}.sub{color:var(--mute);margin:0 0 25px}.login-shell{max-width:480px;margin:7vh auto}.field{display:grid;gap:7px;margin:17px 0}.field label{font:10px var(--mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);background:#05070d;color:var(--text);outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #38f0ff20}
-.btn{border:1px solid var(--gold);background:linear-gradient(110deg,#f2b93b,#c78b1d);color:#151006;padding:11px 18px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:transparent;color:var(--goldhi)}.btn.danger{border-color:#743340;color:#ff9aaa;background:#261018}.actions{display:flex;gap:10px;flex-wrap:wrap}.status{min-height:22px;margin:14px 0;color:var(--cyan);font:11px var(--mono);overflow-wrap:anywhere}.hidden{display:none!important}
+.btn{border:1px solid var(--gold);background:linear-gradient(110deg,#f2b93b,#c78b1d);color:#151006;padding:11px 18px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:transparent;color:var(--goldhi)}.btn.danger{border-color:#743340;color:#ff9aaa;background:#261018}.actions{display:flex;gap:10px;flex-wrap:wrap}.status{min-height:22px;margin:14px 0;color:var(--cyan);font:11px var(--mono);overflow-wrap:anywhere}.link-btn{border:0;background:none;color:var(--goldhi);padding:8px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:11px var(--mono)}.hidden{display:none!important}
 .dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:22px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.stat{border:1px solid var(--line);background:#080a12;padding:9px 14px;min-width:130px}.stat small{display:block;color:var(--mute);font:9px var(--mono);text-transform:uppercase}.stat strong{font:21px var(--mono);color:var(--goldhi)}
 .table-wrap{overflow:auto;border:1px solid var(--line)}table{width:100%;min-width:900px;border-collapse:collapse;background:#080a12}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #ffffff12;white-space:pre-wrap;overflow-wrap:anywhere}th{font:10px var(--mono);letter-spacing:.1em;color:var(--goldhi);background:#111522;text-transform:uppercase}td{font-size:12px}td small{display:block;color:var(--mute);margin-top:5px;font-size:10px;white-space:pre-wrap}td select{max-width:145px;padding:7px;background:#05070d;color:var(--text);border:1px solid var(--line)}.save{padding:7px 10px;font-size:10px}.empty{padding:24px;text-align:center;color:var(--mute)}.foot{text-align:center;padding:22px 0;color:#68665f}
 @media(max-width:600px){body{padding:13px}.tag{font-size:8px}.dash-head .actions{width:100%}.dash-head .btn{flex:1}}
@@ -30,8 +30,31 @@ h1{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:0 0 8px}.accent{color:
 <div class="field"><label for="email">Administrator email</label><input id="email" type="email" autocomplete="username" required></div>
 <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
 <button id="sign-in" class="btn" type="submit">Sign in</button>
-</form><p id="login-status" class="status" role="status" aria-live="polite"></p>
+</form>
+<button id="forgot-open" class="link-btn" type="button">Forgot password?</button>
+<p id="login-status" class="status" role="status" aria-live="polite"></p>
 </section>
+
+<section id="forgot-panel" class="login-shell panel hidden">
+<div class="eyebrow">ACCOUNT RECOVERY</div><h1>RESET <span class="accent">ACCESS</span></h1><p class="sub">Enter your administrator email. We will send a secure recovery link.</p>
+<form id="forgot-form">
+<div class="field"><label for="recovery-email">Administrator email</label><input id="recovery-email" type="email" autocomplete="email" required></div>
+<button id="send-recovery" class="btn" type="submit">Send recovery link</button>
+</form>
+<button id="back-login-from-forgot" class="link-btn" type="button">Back to sign in</button>
+<p id="forgot-status" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="recovery-panel" class="login-shell panel hidden">
+<div class="eyebrow">SECURE ACCOUNT RECOVERY</div><h1>SET NEW <span class="accent">PASSWORD</span></h1><p class="sub">Choose a new password for your administrator account.</p>
+<form id="recovery-form">
+<div class="field"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" required></div>
+<div class="field"><label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required></div>
+<button id="save-password" class="btn" type="submit">Update password</button>
+</form>
+<p id="recovery-status" class="status" role="status" aria-live="polite"></p>
+</section>
+
 <section id="dashboard" class="panel hidden">
 <div class="dash-head"><div><div class="eyebrow">REQUEST MANAGEMENT</div><h1>PROJECT <span class="accent">REQUESTS</span></h1><p class="sub" style="margin:6px 0 0">Review incoming requests and manage their workflow status.</p></div>
 <div class="actions"><button id="refresh" class="btn secondary" type="button">Refresh</button><button id="sign-out" class="btn danger" type="button">Sign out</button></div></div>
@@ -48,15 +71,36 @@ h1{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:0 0 8px}.accent{color:
 'use strict';
 const cfg=window.ELTAYAR_CONFIG||{},$=id=>document.getElementById(id);
 const statuses=['new','reviewing','quoted','in_progress','completed','cancelled'];
-let client=null;
+const redirectUrl='https://neroqi111111.github.io/Eltayar-Group-/admin.html';
+let client=null,recoveryMode=false;
 const msg=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+function showPanel(id){
+ ['login','forgot-panel','recovery-panel','dashboard'].forEach(name=>$(name).classList.toggle('hidden',name!==id));
+}
 function initialize(){
  if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey||cfg.supabaseUrl.includes('YOUR_PROJECT')||cfg.supabaseAnonKey.includes('YOUR_')){
   msg('login-status','Configuration error: check assets/js/config.js and Supabase library.');$('sign-in').disabled=true;return false;
  }
- client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);return true;
+ client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}
+ });
+ client.auth.onAuthStateChange((event)=>{
+  if(event==='PASSWORD_RECOVERY'){
+   recoveryMode=true;
+   showPanel('recovery-panel');
+   msg('recovery-status','Recovery link verified. Enter your new password.');
+  }
+ });
+ return true;
 }
 function makeCell(value){const td=document.createElement('td');td.textContent=value||'—';return td;}
+async function verifyAdminAndShowDashboard(user){
+ if(!user){showPanel('login');return false;}
+ const {data:admin,error:roleError}=await client.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(roleError){msg('login-status','Administrator verification failed: '+roleError.message);await client.auth.signOut();showPanel('login');return false;}
+ if(!admin){msg('login-status','This account is not authorized as an administrator.');await client.auth.signOut();showPanel('login');return false;}
+ showPanel('dashboard');await loadRequests();return true;
+}
 async function loadRequests(){
  $('refresh').disabled=true;msg('dash-status','Loading requests...');
  try{
@@ -98,21 +142,57 @@ $('login-form').addEventListener('submit',async event=>{
   const email=$('email').value.trim(),password=$('password').value;
   const {data,error}=await client.auth.signInWithPassword({email,password});
   if(error){msg('login-status','Sign-in failed: '+error.message);return;}
-  const user=data&&data.user;if(!user){await client.auth.signOut();msg('login-status','Could not identify signed-in user.');return;}
-  const {data:admin,error:roleError}=await client.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
-  if(roleError){await client.auth.signOut();msg('login-status','Administrator verification failed: '+roleError.message);return;}
-  if(!admin){await client.auth.signOut();msg('login-status','This account is not authorized as an administrator.');return;}
-  $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('password').value='';await loadRequests();
+  $('password').value='';
+  await verifyAdminAndShowDashboard(data&&data.user);
  }catch(err){msg('login-status','Unexpected login error: '+(err.message||'Unknown error'));}
+ finally{button.disabled=false;}
+});
+$('forgot-open').addEventListener('click',()=>{
+ $('recovery-email').value=$('email').value.trim();msg('forgot-status','');showPanel('forgot-panel');
+});
+$('back-login-from-forgot').addEventListener('click',()=>showPanel('login'));
+$('forgot-form').addEventListener('submit',async event=>{
+ event.preventDefault();if(!client&&!initialize())return;
+ const button=$('send-recovery');button.disabled=true;msg('forgot-status','Sending recovery email...');
+ try{
+  const email=$('recovery-email').value.trim();
+  const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl});
+  if(error){msg('forgot-status','Could not send recovery email: '+error.message);return;}
+  msg('forgot-status','If this email belongs to an account, a recovery link has been sent. Check your inbox and spam folder.');
+ }catch(err){msg('forgot-status','Recovery request failed: '+(err.message||'Unknown error'));}
+ finally{button.disabled=false;}
+});
+$('recovery-form').addEventListener('submit',async event=>{
+ event.preventDefault();if(!client&&!initialize())return;
+ const button=$('save-password'),password=$('new-password').value,confirmation=$('confirm-password').value;
+ if(password.length<8){msg('recovery-status','Use at least 8 characters.');return;}
+ if(password!==confirmation){msg('recovery-status','The passwords do not match.');return;}
+ button.disabled=true;msg('recovery-status','Updating password...');
+ try{
+  const {data:sessionData,error:sessionError}=await client.auth.getSession();
+  if(sessionError||!sessionData.session){msg('recovery-status','Recovery session is missing or expired. Request a new recovery email.');return;}
+  const {error}=await client.auth.updateUser({password});
+  if(error){msg('recovery-status','Password update failed: '+error.message);return;}
+  recoveryMode=false;$('new-password').value='';$('confirm-password').value='';
+  await client.auth.signOut();
+  showPanel('login');msg('login-status','Password updated successfully. Sign in with your new password.');
+ }catch(err){msg('recovery-status','Password update failed: '+(err.message||'Unknown error'));}
  finally{button.disabled=false;}
 });
 $('refresh').addEventListener('click',loadRequests);
 $('sign-out').addEventListener('click',async()=>{
  try{if(client){const {error}=await client.auth.signOut();if(error)throw error;}
-  $('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('password').value='';msg('login-status','Signed out.');
+  showPanel('login');$('password').value='';msg('login-status','Signed out.');
  }catch(err){msg('dash-status','Sign-out error: '+(err.message||'Unknown error'));}
 });
-initialize();
+if(initialize()){
+ client.auth.getSession().then(async({data,error})=>{
+  if(error){msg('login-status','Session check failed. Please sign in again.');return;}
+  if(recoveryMode)return;
+  const user=data&&data.session&&data.session.user;
+  if(user)await verifyAdminAndShowDashboard(user);
+ }).catch(()=>msg('login-status','Could not restore the session. Please sign in again.'));
+}
 })();
 </script>
 </body>
